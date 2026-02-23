@@ -1,0 +1,36 @@
+PRAGMA journal_mode=WAL;
+
+CREATE TABLE IF NOT EXISTS events (
+  id TEXT PRIMARY KEY,
+  ts INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  data TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS agents (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  district TEXT NOT NULL,
+  state TEXT NOT NULL,
+  meta TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT NOT NULL,
+  status TEXT NOT NULL,
+  progress INTEGER NOT NULL,
+  ownerAgentId TEXT,
+  createdAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL,
+  meta TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS debriefs (
+  id TEXT PRIMARY KEY,
+  ts INTEGER NOT NULL,
+  data TEXT NOT NULL
+);
+
